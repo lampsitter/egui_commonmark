@@ -5,11 +5,15 @@
 ### Added
 
 - `CommonMarkViewer::table_column_spacing` to customize the horizontal gap between
-  table columns.
+  table columns ([#116](https://github.com/lampsitter/egui_commonmark/pull/116) by
+  [@yay](https://github.com/yay)).
+- `CommonMarkViewer::render_codeblock_fn` to render customized content based on
+  code block language.
 
 ### Fixed
 
 - Fixed codeblocks expanding past the ui in some cases, causing the parent to grow
+  ([#112](https://github.com/lampsitter/egui_commonmark/pull/112) by [@lucasmerlin](https://github.com/lucasmerlin))
 
 ## 0.26.0 - 2026-10-15
 

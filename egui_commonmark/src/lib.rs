@@ -74,12 +74,11 @@
 
 mod parsers;
 
-pub use egui_commonmark_backend::RenderHtmlFn;
-pub use egui_commonmark_backend::RenderMathFn;
 pub use egui_commonmark_backend::alerts::{Alert, AlertBundle};
 pub use egui_commonmark_backend::misc::CommonMarkCache;
 #[cfg(feature = "regex")]
 pub use egui_commonmark_backend::misc::SearchOptions;
+pub use egui_commonmark_backend::{RenderCodeBlockFn, RenderHtmlFn, RenderMathFn};
 
 #[cfg(feature = "better_syntax_highlighting")]
 pub use egui_commonmark_backend::syntect;
@@ -295,6 +294,50 @@ impl<'f> CommonMarkViewer<'f> {
     /// of html blocks. Nodes are included in the provided text
     pub fn render_html_fn(mut self, func: Option<&'f RenderHtmlFn>) -> Self {
         self.options.html_fn = func;
+        self
+    }
+
+    /// Allows rendering custom content in place of a code block.
+    ///
+    /// ## Example
+    ///
+    /// ```
+    /// # use std::{cell::RefCell, collections::HashMap, rc::Rc, sync::Arc};
+    /// # use egui_commonmark::CommonMarkViewer;
+    /// let mut mermaid_images = Rc::new(RefCell::new(HashMap::new()));
+    /// CommonMarkViewer::new()
+    ///     .render_codeblock_fn("mermaid", Some(&move |ui, text| {
+    ///         let mut map = mermaid_images.borrow_mut();
+    ///         let svg = map
+    ///             .entry(text.to_string())
+    ///             .or_insert_with(|| {
+    ///                 // render as inline
+    ///                 // dummy data for the example
+    ///                 Arc::new([0])
+    ///             });
+    ///
+    ///     let uri = format!("{}.svg", egui::Id::unique(text).value());
+    ///     ui.add(
+    ///          egui::Image::new(egui::ImageSource::Bytes {
+    ///             uri: uri.into(),
+    ///             bytes: egui::load::Bytes::Shared(svg.clone()),
+    ///          })
+    ///          .fit_to_original_size(1.0),
+    ///     );
+    ///     }));
+    /// ```
+    pub fn render_codeblock_fn(
+        mut self,
+        identifier: impl Into<String>,
+        func: Option<&'f RenderCodeBlockFn>,
+    ) -> Self {
+        let identifier = identifier.into();
+        if let Some(func) = func {
+            self.options.codeblock_fns.insert(identifier, func);
+        } else {
+            self.options.codeblock_fns.remove(&identifier);
+        }
+
         self
     }
 

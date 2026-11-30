@@ -1586,22 +1586,29 @@ impl CommonMarkViewerInternal {
         max_width: f32,
     ) {
         if let Some(block) = self.code_block.take() {
-            let (scrolled, match_ys) = block.end(
-                ui,
-                cache,
-                options,
-                max_width,
-                self.want_scroll_to_active_match,
-                self.content_origin_y,
-            );
-            #[cfg(feature = "regex")]
-            if scrolled {
-                self.want_scroll_to_active_match = false;
+            if let Some(ref lang) = block.lang
+                && let Some(func) = options.codeblock_fns.get(lang)
+            {
+                func(ui, block.content);
+            } else {
+                let (scrolled, match_ys) = block.end(
+                    ui,
+                    cache,
+                    options,
+                    max_width,
+                    self.want_scroll_to_active_match,
+                    self.content_origin_y,
+                );
+
+                #[cfg(feature = "regex")]
+                {
+                    if scrolled {
+                        self.want_scroll_to_active_match = false;
+                    }
+                    self.search_match_ys_scratch.extend(match_ys);
+                }
             }
-            #[cfg(feature = "regex")]
-            self.search_match_ys_scratch.extend(match_ys);
-            #[cfg(not(feature = "regex"))]
-            let _ = (scrolled, match_ys);
+
             if self.line.should_end_newline_forced {
                 newline(ui);
             }
