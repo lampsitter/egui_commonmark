@@ -1,6 +1,6 @@
 # egui_commonmark changelog
 
-## Unreleased
+## 0.27.0 - 2026-12-01
 
 ### Added
 

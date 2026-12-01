@@ -535,7 +535,7 @@ dependencies = [
 
 [[package]]
 name = "egui_commonmark"
-version = "0.26.0"
+version = "0.27.0"
 dependencies = [
  "document-features",
  "eframe",
@@ -549,7 +549,7 @@ dependencies = [
 
 [[package]]
 name = "egui_commonmark_backend"
-version = "0.26.0"
+version = "0.27.0"
 dependencies = [
  "bitflags 2.13.1",
  "data-url",
@@ -562,7 +562,7 @@ dependencies = [
 
 [[package]]
 name = "egui_commonmark_macros"
-version = "0.26.0"
+version = "0.27.0"
 dependencies = [
  "document-features",
  "egui",
