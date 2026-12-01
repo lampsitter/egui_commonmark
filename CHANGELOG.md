@@ -10,6 +10,10 @@
 - `CommonMarkViewer::render_codeblock_fn` to render customized content based on
   code block language.
 
+### Changed
+
+- Upgraded egui to 0.38.
+
 ### Fixed
 
 - Fixed codeblocks expanding past the ui in some cases, causing the parent to grow

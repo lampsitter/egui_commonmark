@@ -138,6 +138,7 @@ pub fn apply_search_highlights(
                 leading_space,
                 byte_range: ByteIndex(start)..ByteIndex(end),
                 format,
+                wrap_indent: section.wrap_indent,
             });
         }
     }
